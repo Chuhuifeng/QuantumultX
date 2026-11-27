@@ -1,0 +1,23 @@
+#!name=三平台自动签到（WorkBuddy / Trae / Qoder）
+#!desc=WorkBuddy / Trae / Qoder 每日自动签到，Safari 登录网页时自动抓取凭证并定时签到
+#!author=trae
+#!date=2026-11-27 10:00:00
+
+# 使用前：
+#   1. 开启 Loon 的 MITM 并安装、信任证书
+#   2. Safari 登录 https://www.codebuddy.cn 与 https://www.trae.cn，会自动抓取凭证
+#   3. Qoder 需在 https://qoder.cn/account/integrations 创建 pt- 开头的 PAT，填进 auto-checkin.js 顶部 QODER_PAT
+#   4. 如仓库地址/分支不同，把下面脚本 URL 换成本仓库 raw 地址
+
+[Script]
+http-request ^https?:\/\/(www\.)?codebuddy\.cn\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=0, tag=WorkBuddy抓取, enabled=true
+http-request ^https?:\/\/copilot\.tencent\.com\/v2\/plugin\/auth\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=0, tag=WorkBuddy刷新抓取, enabled=true
+http-response ^https?:\/\/copilot\.tencent\.com\/v2\/plugin\/auth\/token script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=1, tag=WorkBuddy令牌抓取, enabled=true
+http-request ^https?:\/\/[^\/]*trae\.cn\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=0, tag=Trae抓取, enabled=true
+http-request ^https?:\/\/api\.trae\.com\.cn\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=1, tag=Trae刷新抓取, enabled=true
+http-response ^https?:\/\/api\.trae\.com\.cn\/cloudide\/api\/v3\/trae\/oauth\/ExchangeToken script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=1, tag=Trae令牌抓取, enabled=true
+http-request ^https?:\/\/openapi\.qoder\.com\.cn\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, requires-body=0, tag=Qoder抓取, enabled=true
+cron "0 5 10 * * *" script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/main/loon/auto-checkin.js, tag=每日自动签到, enabled=true
+
+[MITM]
+hostname = %APPEND% codebuddy.cn, www.codebuddy.cn, copilot.tencent.com, trae.cn, www.trae.cn, api.trae.cn, api.trae.com.cn, qoder.cn, openapi.qoder.com.cn
