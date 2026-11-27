@@ -7,14 +7,14 @@
  * 签到 cron 的 argument 可以完全留空：
  *
  * [Script]
- * cron "5 10 * * *" script-path=https://你的地址/auto-checkin.js, timeout=120, tag=每日签到, enabled=true
+ * cron "5 10 * * *" script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, timeout=120, tag=每日签到, enabled=true
  *
  * [Rewrite]
- * http-request ^https:\/\/(www\.)?codebuddy\.cn\/ script-path=https://你的地址/auto-checkin.js, tag=WB抓取
- * http-request ^https:\/\/copilot\.tencent\.com\/ script-path=https://你的地址/auto-checkin.js, tag=WB抓取
- * http-response ^https:\/\/copilot\.tencent\.com\/v2\/plugin\/auth\/token script-path=https://你的地址/auto-checkin.js, requires-body=true, tag=WB登录抓取
- * http-request ^https:\/\/api\.trae\.cn\/ script-path=https://你的地址/auto-checkin.js, tag=Trae抓取
- * http-response ^https:\/\/api\.trae\.com\.cn\/cloudide\/api\/v3\/trae\/oauth\/ExchangeToken script-path=https://你的地址/auto-checkin.js, requires-body=true, tag=Trae刷新抓取
+ * http-request ^https:\/\/(www\.)?codebuddy\.cn\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, tag=WB抓取
+ * http-request ^https:\/\/copilot\.tencent\.com\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, tag=WB抓取
+ * http-response ^https:\/\/copilot\.tencent\.com\/v2\/plugin\/auth\/token script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, requires-body=true, tag=WB登录抓取
+ * http-request ^https:\/\/api\.trae\.cn\/ script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, tag=Trae抓取
+ * http-response ^https:\/\/api\.trae\.com\.cn\/cloudide\/api\/v3\/trae\/oauth\/ExchangeToken script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, requires-body=true, tag=Trae刷新抓取
  *
  * [MITM]
  * hostname = %APPEND% www.codebuddy.cn, copilot.tencent.com, api.trae.cn, api.trae.com.cn
@@ -23,7 +23,7 @@
  * 抓到新凭证时会弹一次「凭证已更新」通知。Qoder 的 PAT 无法从流量中获取，必须手填。
  *
  * ========================== 用法二：手填凭证 ==========================
- * cron "5 10 * * *" script-path=https://你的地址/auto-checkin.js, timeout=120, tag=每日签到, enabled=true, argument=wb=ACCESS|REFRESH|0|me&trae=ACCESS|REFRESH|USERID|DEVICEID|me&qoder=pt-xxxx|me
+ * cron "5 10 * * *" script-path=https://raw.githubusercontent.com/Chuhuifeng/QuantumultX/refs/heads/main/WTQ.js, timeout=120, tag=每日签到, enabled=true, argument=wb=ACCESS|REFRESH|0|me&trae=ACCESS|REFRESH|USERID|DEVICEID|me&qoder=pt-xxxx|me
  *
  * argument 说明（字段用 | 分隔，多个账号追加 wb2 / trae2 / qoder2 ...）：
  *   wb    = accessToken | refreshToken | expiresAt(秒，可填 0) | 名称
